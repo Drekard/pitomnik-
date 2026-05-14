@@ -1,0 +1,2000 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Питомник</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
+
+  *, *::before, *::after {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+
+  :root {
+    --purple-50: #fff7ed;
+    --purple-100: #ffedd5;
+    --purple-200: #fed7aa;
+    --purple-300: #fdba74;
+    --purple-400: #fb923c;
+    --purple-500: #f97316;
+    --purple-600: #ea580c;
+    --purple-700: #c2410c;
+    --purple-800: #9a3412;
+    --purple-900: #7c2d12;
+    --purple-950: #431407;
+    --bg-dark: #0a0a0f;
+    --bg-card: rgba(249, 115, 22, 0.06);
+    --border-card: rgba(249, 115, 22, 0.15);
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    background: var(--bg-dark);
+    color: #e2e2e8;
+    overflow-x: hidden;
+    line-height: 1.6;
+  }
+
+  ::selection {
+    background: var(--purple-500);
+    color: white;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 100;
+    padding: 16px 32px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    backdrop-filter: blur(20px);
+    background: rgba(10, 10, 15, 0.7);
+    border-bottom: 1px solid rgba(139, 92, 246, 0.1);
+  }
+
+  .nav-logo {
+    font-weight: 800;
+    font-size: 1.2rem;
+    background: linear-gradient(135deg, var(--purple-400), var(--purple-600));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 24px;
+    list-style: none;
+  }
+
+  .nav-links a {
+    color: rgba(255,255,255,0.6);
+    text-decoration: none;
+    font-size: 0.9rem;
+    font-weight: 500;
+    transition: color 0.3s;
+  }
+
+  .nav-links a:hover {
+    color: var(--purple-400);
+  }
+
+  /* HERO */
+  .hero {
+    position: relative;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 100px 24px 60px;
+    overflow: hidden;
+  }
+
+  .hero-bg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    background: url('следук и камыш делают реакт.jpg') center/cover no-repeat;
+    z-index: 0;
+    -webkit-mask-image: linear-gradient(1deg, transparent 0%, black 15%, black 10%, transparent 50%);
+    mask-image: linear-gradient(90deg, transparent 0%, black 15%, black 90%, transparent 100%);
+  }
+
+  .hero-bg::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg,
+      rgba(10,10,15,0.3) 0%,
+      rgba(10,10,15,0.6) 40%,
+      rgba(10,10,15,0.95) 85%,
+      var(--bg-dark) 100%
+    );
+  }
+
+  .hero-glow {
+    position: absolute;
+    width: 600px;
+    height: 600px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(249,115,22,0.15) 0%, transparent 70%);
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 1;
+    animation: pulse-glow 4s ease-in-out infinite;
+  }
+
+  @keyframes pulse-glow {
+    0%, 100% { opacity: 0.5; transform: translate(-50%, -50%) scale(1); }
+    50% { opacity: 1; transform: translate(-50%, -50%) scale(1.1); }
+  }
+
+  .hero-content {
+    position: relative;
+    z-index: 2;
+    max-width: 900px;
+  }
+
+  .hero-badge {
+    display: inline-block;
+    padding: 6px 16px;
+    border-radius: 100px;
+    border: 1px solid var(--border-card);
+    background: var(--bg-card);
+    font-size: 0.85rem;
+    color: var(--purple-300);
+    margin-bottom: 16px;
+    backdrop-filter: blur(10px);
+  }
+
+  .hero h1 {
+    font-size: clamp(2.5rem, 7vw, 5rem);
+    font-weight: 900;
+    line-height: 1.05;
+    margin-bottom: 16px;
+    background: linear-gradient(135deg, #fff 0%, var(--purple-200) 40%, var(--purple-400) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .hero p {
+    font-size: clamp(1rem, 2vw, 1.25rem);
+    color: rgba(255,255,255,0.6);
+    max-width: 640px;
+    margin: 0 auto 24px;
+    line-height: 1.7;
+  }
+
+  .hero-buttons {
+    display: flex;
+    gap: 16px;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 14px 28px;
+    border-radius: 12px;
+    font-size: 0.95rem;
+    font-weight: 600;
+    text-decoration: none;
+    transition: all 0.3s;
+    cursor: pointer;
+    border: none;
+  }
+
+  .btn-primary {
+    background: linear-gradient(135deg, var(--purple-500), var(--purple-700));
+    color: white;
+    box-shadow: 0 0 30px rgba(249,115,22,0.3);
+  }
+
+  .btn-primary:hover {
+    box-shadow: 0 0 50px rgba(249,115,22,0.5);
+    transform: translateY(-2px);
+  }
+
+  .btn-secondary {
+    background: var(--bg-card);
+    color: var(--purple-300);
+    border: 1px solid var(--border-card);
+    backdrop-filter: blur(10px);
+  }
+
+  .btn-secondary:hover {
+    background: rgba(139, 92, 246, 0.12);
+    border-color: var(--purple-500);
+  }
+
+  /* SECTIONS */
+  section {
+    padding: 40px 24px;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .section-label {
+    display: inline-block;
+    padding: 4px 12px;
+    border-radius: 100px;
+    border: 1px solid var(--border-card);
+    background: var(--bg-card);
+    font-size: 0.8rem;
+    font-weight: 500;
+    color: var(--purple-400);
+    margin-bottom: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+
+  .section-title {
+    font-size: clamp(1.8rem, 4vw, 2.8rem);
+    font-weight: 800;
+    margin-bottom: 8px;
+    background: linear-gradient(135deg, #fff, var(--purple-300));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .section-subtitle {
+    color: rgba(255,255,255,0.5);
+    font-size: 1.05rem;
+    max-width: 600px;
+    margin-bottom: 24px;
+  }
+
+  /* ABOUT */
+  .about-layout {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 32px;
+    align-items: start;
+  }
+
+  .about-text {
+    color: rgba(255,255,255,0.65);
+    font-size: 1.1rem;
+    line-height: 1.8;
+  }
+
+  .about-text + .about-text {
+    margin-top: 20px;
+  }
+
+  .about-scroll-wrapper {
+    height: 360px;
+    overflow: hidden;
+    position: relative;
+    border-radius: 16px;
+    margin-top: -20px;
+  }
+
+  .about-scroll-wrapper::before,
+  .about-scroll-wrapper::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    height: 80px;
+    z-index: 2;
+    pointer-events: none;
+  }
+
+  .about-scroll-wrapper::before {
+    top: 0;
+    background: linear-gradient(180deg, var(--bg-dark), transparent);
+  }
+
+  .about-scroll-wrapper::after {
+    bottom: 0;
+    background: linear-gradient(0deg, var(--bg-dark), transparent);
+  }
+
+  .about-scroll-track {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    padding: 20px;
+    animation: scroll-up 24s linear infinite;
+  }
+
+  @keyframes scroll-up {
+    0% { transform: translateY(0); }
+    100% { transform: translateY(-50%); }
+  }
+
+  .about-feature-card {
+    padding: 20px;
+    border-radius: 12px;
+    border: 1px solid var(--border-card);
+    background: rgba(249,115,22,0.04);
+    flex-shrink: 0;
+    transition: all 0.3s;
+  }
+
+  .about-feature-card:hover {
+    border-color: var(--purple-500);
+    background: rgba(249,115,22,0.1);
+  }
+
+  .about-feature-card .feature-icon {
+    font-size: 1.5rem;
+    margin-bottom: 8px;
+  }
+
+  .about-feature-card h3 {
+    font-size: 0.95rem;
+    font-weight: 700;
+    margin-bottom: 4px;
+    color: var(--purple-200);
+  }
+
+  .about-feature-card p {
+    color: rgba(255,255,255,0.45);
+    font-size: 0.82rem;
+    line-height: 1.5;
+  }
+
+  .features-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 20px;
+    margin-top: 24px;
+  }
+
+  .feature-card {
+    padding: 28px;
+    border-radius: 16px;
+    border: 1px solid var(--border-card);
+    background: var(--bg-card);
+    backdrop-filter: blur(10px);
+    transition: all 0.3s;
+  }
+
+  .feature-card:hover {
+    border-color: var(--purple-500);
+    background: rgba(249,115,22,0.1);
+    transform: translateY(-4px);
+    box-shadow: 0 20px 40px rgba(249,115,22,0.1);
+  }
+
+  .feature-icon {
+    font-size: 2rem;
+    margin-bottom: 12px;
+  }
+
+  .feature-card h3 {
+    font-size: 1.1rem;
+    font-weight: 700;
+    margin-bottom: 8px;
+    color: var(--purple-200);
+  }
+
+  .feature-card p {
+    color: rgba(255,255,255,0.5);
+    font-size: 0.9rem;
+    line-height: 1.6;
+  }
+
+  /* STREAMERS HORIZONTAL SCROLL */
+  .streamers-section {
+    padding: 40px 0;
+  }
+
+  .streamers-header {
+    padding: 0 24px;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .streamers-scroll-wrapper {
+    position: relative;
+    margin-top: 40px;
+    max-width: 1200px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .carousel-arrows {
+    position: absolute;
+    top: 50%;
+    left: 0;
+    right: 0;
+    display: flex;
+    justify-content: space-between;
+    transform: translateY(-50%);
+    z-index: 10;
+    pointer-events: none;
+    padding: 0 calc(50% - 220px);
+  }
+
+  .carousel-btn {
+    width: 64px;
+    height: 64px;
+    border-radius: 50%;
+    border: 1px solid var(--border-card);
+    background: rgba(10, 10, 15, 0.7);
+    backdrop-filter: blur(10px);
+    color: var(--purple-300);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.3s;
+    pointer-events: all;
+  }
+
+  .carousel-btn:hover {
+    background: rgba(249,115,22,0.3);
+    border-color: var(--purple-500);
+    color: white;
+    box-shadow: 0 0 30px rgba(249,115,22,0.4);
+    transform: scale(1.1);
+  }
+
+  .carousel-btn:active {
+    transform: scale(0.95);
+  }
+
+  .carousel-btn svg {
+    width: 28px;
+    height: 28px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2.5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .carousel-btn:disabled {
+    opacity: 0.15;
+    cursor: default;
+    pointer-events: none;
+    transform: none;
+    box-shadow: none;
+  }
+
+  .streamers-scroll::-webkit-scrollbar {
+    display: none;
+  }
+
+  .streamer-card {
+    flex: 0 0 320px;
+    height: 580px;
+    scroll-snap-align: center;
+    border-radius: 20px;
+    border: 1px solid var(--border-card);
+    background: var(--bg-dark);
+    backdrop-filter: blur(10px);
+    transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+    position: relative;
+    overflow: hidden;
+    opacity: 0.5;
+    transform: scale(0.85);
+    filter: brightness(0.7);
+  }
+
+  .streamer-card.active {
+    opacity: 1;
+    transform: scale(1);
+    filter: brightness(1);
+    border-color: var(--purple-500);
+    box-shadow: 0 0 60px rgba(249,115,22,0.25), 0 24px 48px rgba(249,115,22,0.15);
+  }
+
+  .streamer-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--purple-400), var(--purple-600), var(--purple-400));
+    opacity: 0;
+    transition: opacity 0.3s;
+    z-index: 3;
+  }
+
+  .streamer-card.active::before {
+    opacity: 1;
+  }
+
+  .streamer-card-bg {
+    position: absolute;
+    inset: 0;
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    z-index: 0;
+    transition: transform 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .streamer-card.active .streamer-card-bg {
+    transform: scale(1.05);
+  }
+
+  .streamer-card-bg::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg,
+      rgba(10,10,15,0.02) 0%,
+      rgba(10,10,15,0.2) 40%,
+      rgba(10,10,15,0.92) 100%
+    );
+  }
+
+  .streamer-card-content {
+    position: relative;
+    z-index: 2;
+    padding: 28px;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    height: 100%;
+  }
+
+  .streamer-emoji {
+    font-size: 2.5rem;
+    margin-bottom: 16px;
+    display: block;
+  }
+
+  .streamer-name {
+    font-size: 1.3rem;
+    font-weight: 800;
+    color: white;
+    margin-bottom: 4px;
+  }
+
+  .streamer-tagline {
+    font-size: 0.9rem;
+    color: var(--purple-400);
+    font-weight: 500;
+    margin-bottom: 16px;
+  }
+
+  .streamer-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .streamer-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 6px 12px;
+    border-radius: 8px;
+    background: rgba(249,115,22,0.08);
+    border: 1px solid rgba(249,115,22,0.12);
+    color: var(--purple-300);
+    text-decoration: none;
+    font-size: 0.78rem;
+    font-weight: 500;
+    transition: all 0.2s;
+  }
+
+  .streamer-link:hover {
+    background: rgba(249,115,22,0.18);
+    border-color: var(--purple-500);
+    color: white;
+  }
+
+  @keyframes scroll-bounce {
+    0%, 100% { transform: translateX(0); }
+    50% { transform: translateX(8px); }
+  }
+
+  .scroll-hint svg {
+    animation: scroll-bounce 2s ease-in-out infinite;
+  }
+
+  .streamers-scroll {
+    display: flex;
+    gap: 32px;
+    overflow-x: hidden;
+    padding: 40px calc(50% - 140px) 40px;
+    scroll-snap-type: none;
+    -webkit-overflow-scrolling: touch;
+    align-items: center;
+    user-select: none;
+    cursor: default;
+  }
+
+  /* SECTION BACKGROUNDS */
+  .section-bg-left-wrapper {
+    position: relative;
+    overflow: hidden;
+  }
+
+  .section-bg-left-wrapper::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    width: 50%;
+    background: url('эля.jpg') center/cover no-repeat;
+    z-index: -1;
+    -webkit-mask-image: linear-gradient(90deg, rgba(0,0,0,0.80) 0%, transparent 100%);
+    mask-image: linear-gradient(90deg, rgba(0,0,0,0.80) 0%, transparent 100%);
+    pointer-events: none;
+  }
+
+  .section-bg-right-wrapper {
+    position: relative;
+    overflow: hidden;
+  }
+
+  .section-bg-right-wrapper::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    right: 0;
+    width: 80%;
+    background: url('следук банши и хелка.jpg') 25% center/cover no-repeat;
+    z-index: -1;
+    -webkit-mask-image: linear-gradient(-90deg, rgba(0,0,0,0.80) 0%, transparent 100%);
+    mask-image: linear-gradient(-90deg, rgba(0,0,0,0.80) 0%, transparent 100%);
+    pointer-events: none;
+  }
+
+  /* BANNER STRIPS */
+  .banner-strips {
+    padding: 20px 0;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .banner-strip {
+    display: flex;
+    align-items: center;
+    gap: 40px;
+    padding: 10px 0;
+    border-top: 1px solid rgba(249,115,22,0.15);
+    border-bottom: 1px solid rgba(249,115,22,0.15);
+    background: rgba(249,115,22,0.03);
+    width: max-content;
+    animation: marquee-left 25s linear infinite;
+  }
+
+  .banner-strip:nth-child(2) {
+    animation: marquee-right 30s linear infinite;
+  }
+
+  .banner-strip:nth-child(3) {
+    animation: marquee-left 20s linear infinite;
+  }
+
+  .banner-strip-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+
+  .banner-strip-text {
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: var(--purple-400);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+  }
+
+  .banner-strip-icon {
+    width: 24px;
+    height: 24px;
+    object-fit: contain;
+    border-radius: 4px;
+  }
+
+  @keyframes marquee-left {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
+  }
+
+  @keyframes marquee-right {
+    0% { transform: translateX(-50%); }
+    100% { transform: translateX(0); }
+  }
+
+  /* CAMPS */
+  .camps-section {
+    padding: 40px 24px;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .camps-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+    margin-top: 24px;
+  }
+
+  .camp-card {
+    position: relative;
+    border-radius: 20px;
+    overflow: hidden;
+    border: 1px solid var(--border-card);
+    min-height: 320px;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: 32px;
+    transition: all 0.4s;
+  }
+
+  .camp-card:hover {
+    border-color: var(--purple-500);
+    transform: translateY(-4px);
+    box-shadow: 0 24px 48px rgba(249,115,22,0.15);
+  }
+
+  .camp-card-bg {
+    position: absolute;
+    inset: 0;
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    z-index: 0;
+    transition: transform 0.4s;
+  }
+
+  .camp-card:hover .camp-card-bg {
+    transform: scale(1.05);
+  }
+
+  .camp-card-bg::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, rgba(10,10,15,0.3) 0%, rgba(10,10,15,0.85) 100%);
+  }
+
+  .camp-card-content {
+    position: relative;
+    z-index: 2;
+  }
+
+  .camp-name {
+    font-size: 1.8rem;
+    font-weight: 900;
+    color: white;
+    margin-bottom: 8px;
+  }
+
+  .camp-desc {
+    color: rgba(255,255,255,0.7);
+    font-size: 0.95rem;
+    line-height: 1.6;
+  }
+
+  /* VIDEOS SECTION */
+  .videos-section {
+    padding: 40px 0;
+  }
+
+  .videos-header {
+    text-align: center;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 24px;
+  }
+
+  .videos-scroll-wrapper {
+    position: relative;
+    margin-top: 40px;
+    max-width: 1200px;
+    margin-left: auto;
+    margin-right: auto;
+    overflow: hidden;
+  }
+
+  .videos-scroll {
+    display: flex;
+    gap: 24px;
+    padding: 20px 0;
+    animation: scroll-left 40s linear infinite;
+    width: max-content;
+  }
+
+  @keyframes scroll-left {
+    0% { transform: translateX(-33.333%); }
+    100% { transform: translateX(-66.666%); }
+  }
+
+  .video-grid-card {
+    flex: 0 0 440px;
+    padding: 12px;
+    border-radius: 20px;
+    border: 1px solid var(--border-card);
+    background: var(--bg-card);
+    backdrop-filter: blur(10px);
+    transition: all 0.3s;
+  }
+
+  .video-grid-card:hover {
+    border-color: var(--purple-500);
+    box-shadow: 0 20px 40px rgba(249,115,22,0.15);
+  }
+
+  .video-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .video-thumb {
+    display: block;
+    border-radius: 12px;
+    overflow: hidden;
+    position: relative;
+    text-decoration: none;
+  }
+
+  .video-thumb img {
+    width: 100%;
+    aspect-ratio: 16/9;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.4s;
+  }
+
+  .video-thumb:hover img {
+    transform: scale(1.05);
+  }
+
+  .video-thumb-overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(10,10,15,0.3);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.3s;
+    pointer-events: none;
+  }
+
+  .video-thumb:hover .video-thumb-overlay {
+    background: rgba(10,10,15,0.5);
+  }
+
+  .short-card {
+    flex: 0 0 200px;
+    border-radius: 16px;
+    overflow: hidden;
+    border: 1px solid var(--border-card);
+    background: var(--bg-dark);
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    position: relative;
+    display: block;
+  }
+
+  .short-card:hover {
+    border-color: var(--purple-500);
+    transform: translateY(-6px);
+    box-shadow: 0 24px 48px rgba(249,115,22,0.15);
+  }
+
+  .short-card-thumb {
+    width: 100%;
+    aspect-ratio: 9/16;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.4s;
+  }
+
+  .short-card:hover .short-card-thumb {
+    transform: scale(1.05);
+  }
+
+  .short-card-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, transparent 50%, rgba(10,10,15,0.9) 100%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    pointer-events: none;
+  }
+
+  .short-play-btn {
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    background: rgba(249,115,22,0.85);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 8px;
+    box-shadow: 0 4px 20px rgba(249,115,22,0.4);
+  }
+
+  .short-play-btn svg {
+    width: 22px;
+    height: 22px;
+    fill: white;
+    margin-left: 3px;
+  }
+
+  .short-card-label {
+    color: white;
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-align: center;
+    padding: 0 8px;
+  }
+
+  .videos-scroll-wrapper {
+    position: relative;
+    margin-top: 40px;
+    max-width: 1200px;
+    margin-left: auto;
+    margin-right: auto;
+    overflow: hidden;
+  }
+
+  .videos-scroll {
+    display: flex;
+    gap: 24px;
+    padding: 20px 0;
+    align-items: center;
+    user-select: none;
+    cursor: default;
+  }
+
+  .video-grid-card {
+    flex: 0 0 440px;
+    padding: 12px;
+    border-radius: 20px;
+    border: 1px solid var(--border-card);
+    background: var(--bg-card);
+    backdrop-filter: blur(10px);
+    transition: all 0.3s;
+  }
+
+  .video-grid-card:hover {
+    border-color: var(--purple-500);
+    box-shadow: 0 20px 40px rgba(249,115,22,0.15);
+  }
+
+  .video-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .video-thumb {
+    display: block;
+    border-radius: 12px;
+    overflow: hidden;
+    position: relative;
+    text-decoration: none;
+  }
+
+  .video-thumb img {
+    width: 100%;
+    aspect-ratio: 16/9;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.4s;
+  }
+
+  .video-thumb:hover img {
+    transform: scale(1.05);
+  }
+
+  .video-thumb-overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(10,10,15,0.3);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.3s;
+    pointer-events: none;
+  }
+
+  .video-thumb:hover .video-thumb-overlay {
+    background: rgba(10,10,15,0.5);
+  }
+
+  .short-card {
+    flex: 0 0 200px;
+    border-radius: 16px;
+    overflow: hidden;
+    border: 1px solid var(--border-card);
+    background: var(--bg-dark);
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    position: relative;
+    display: block;
+  }
+
+  .short-card:hover {
+    border-color: var(--purple-500);
+    transform: translateY(-6px);
+    box-shadow: 0 24px 48px rgba(249,115,22,0.15);
+  }
+
+  .short-card-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, transparent 50%, rgba(10,10,15,0.9) 100%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    pointer-events: none;
+  }
+
+  .short-card:hover {
+    border-color: var(--purple-500);
+    transform: translateY(-6px);
+    box-shadow: 0 24px 48px rgba(249,115,22,0.15);
+  }
+
+  .short-card-thumb {
+    width: 100%;
+    aspect-ratio: 9/16;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.4s;
+  }
+
+  .short-card:hover .short-card-thumb {
+    transform: scale(1.05);
+  }
+
+  .short-card-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, transparent 50%, rgba(10,10,15,0.9) 100%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    transition: opacity 0.3s;
+  }
+
+  .short-play-btn {
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    background: rgba(249,115,22,0.85);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 8px;
+    box-shadow: 0 4px 20px rgba(249,115,22,0.4);
+  }
+
+  .short-play-btn svg {
+    width: 22px;
+    height: 22px;
+    fill: white;
+    margin-left: 3px;
+  }
+
+  .short-card-label {
+    color: white;
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-align: center;
+    padding: 0 8px;
+  }
+
+  .short-card:hover {
+    border-color: var(--purple-500);
+    transform: translateY(-6px);
+    box-shadow: 0 24px 48px rgba(249,115,22,0.15);
+  }
+
+  .short-card iframe {
+    display: block;
+    width: 100%;
+    aspect-ratio: 9/16;
+    border: none;
+  }
+
+  .short-card-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, transparent 60%, rgba(10,10,15,0.8) 100%);
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    padding: 12px;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+
+  .short-card:hover .short-card-overlay {
+    opacity: 1;
+  }
+
+  .short-play-btn {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    background: rgba(249,115,22,0.8);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+
+  .short-card:hover .short-play-btn {
+    opacity: 1;
+  }
+
+  .short-play-btn svg {
+    width: 20px;
+    height: 20px;
+    fill: white;
+    margin-left: 3px;
+  }
+
+  /* FAN VIDEO */
+  .fan-section {
+    text-align: center;
+  }
+
+  .fan-card {
+    padding: 32px 48px;
+    border-radius: 20px;
+    border: 1px solid var(--border-card);
+    background: var(--bg-card);
+    backdrop-filter: blur(10px);
+    margin-top: 32px;
+    transition: all 0.3s;
+  }
+
+  .fan-card:hover {
+    border-color: var(--purple-500);
+    transform: translateY(-4px);
+    box-shadow: 0 20px 40px rgba(249,115,22,0.15);
+  }
+
+  .fan-card h3 {
+    font-size: 1.3rem;
+    font-weight: 700;
+    color: var(--purple-200);
+    margin-bottom: 12px;
+  }
+
+  .fan-card p {
+    color: rgba(255,255,255,0.5);
+    margin-bottom: 20px;
+  }
+
+  /* FOOTER */
+  footer {
+    text-align: center;
+    padding: 32px 24px;
+    border-top: 1px solid rgba(249,115,22,0.1);
+    color: rgba(255,255,255,0.3);
+    font-size: 0.85rem;
+  }
+
+  footer .footer-heart {
+    color: var(--purple-500);
+  }
+
+  /* ANIMATIONS */
+  .fade-up {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .fade-up.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* NOISE OVERLAY */
+  .noise-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    pointer-events: none;
+    opacity: 0.03;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+  }
+
+  /* DIVIDER */
+  .divider {
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--purple-600), transparent);
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  section, .streamers-section, .videos-section, .camps-section, .shorts-section {
+    padding: 40px 24px;
+  }
+
+  .streamers-section, .videos-section, .camps-section, .shorts-section {
+    padding: 40px 0;
+  }
+
+  /* RESPONSIVE */
+  @media (max-width: 768px) {
+    nav {
+      padding: 12px 16px;
+    }
+
+    .nav-links {
+      display: none;
+    }
+
+    .hero {
+      padding: 80px 16px 60px;
+    }
+
+    section {
+      padding: 60px 16px;
+    }
+
+    .streamer-card {
+      flex: 0 0 240px;
+      height: 400px;
+    }
+
+    .streamers-scroll {
+      padding: 40px calc(50% - 120px) 40px;
+    }
+
+    .short-card {
+      flex: 0 0 180px;
+    }
+
+    .fan-card {
+      padding: 24px;
+    }
+
+    .carousel-btn {
+      width: 48px;
+      height: 48px;
+    }
+
+    .carousel-btn svg {
+      width: 20px;
+      height: 20px;
+    }
+
+    .carousel-arrows {
+      padding: 0 calc(50% - 140px);
+    }
+
+    .about-layout {
+      grid-template-columns: 1fr;
+      gap: 32px;
+    }
+
+    .about-scroll-wrapper {
+      height: 300px;
+    }
+
+    .camps-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .camp-card {
+      min-height: 240px;
+    }
+  }
+</style>
+</head>
+<body>
+
+<div class="noise-overlay"></div>
+
+<nav>
+  <div class="nav-logo">Питомник.Сквад</div>
+  <ul class="nav-links">
+    <li><a href="#about">О нас</a></li>
+    <li><a href="#streamers">Стримеры</a></li>
+    <li><a href="#camps">Лагеря</a></li>
+    <li><a href="#videos">Видео</a></li>
+  </ul>
+</nav>
+
+<section class="hero" id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-glow"></div>
+  <div class="hero-content fade-up">
+    <div class="hero-badge">Сквад &bull; Стримы &bull; Дебош</div>
+    <h1>Питомник</h1>
+    <p>Не студия. Не агентство. Сквад витуберш, Картошки и Томата и захват всего рускоязычного медиа</p>
+    <div class="hero-buttons">
+      <a href="#streamers" class="btn btn-primary">Стримеры →</a>
+      <a href="#about" class="btn btn-secondary">Что за Питомник?</a>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<div class="section-bg-left-wrapper">
+
+<section id="about" class="fade-up">
+  <div class="section-label">О нас</div>
+  <h2 class="section-title">Что такое Питомник?</h2>
+  <p class="section-subtitle">Место, где рождаются стримы, смех и абсолютный бардак</p>
+
+  <div class="about-layout">
+    <div>
+      <p class="about-text">
+        «Питомник» — это не студия и не агентство. Это просто компания друзей, которые однажды решили стримить вместе. Им хорошо рядом, и это чувствуется за экраном. Здесь каждый — сам себе вселенная: тюлень, картошка, кошка, слизь, демон, музыкальная душа.
+      </p>
+      <p class="about-text">
+        У каждого свой Telegram, свой Twitch и свой личный монтажёр, который режет смешные моменты, внезапные жизненные истории и игровые приключения в короткие ролики.
+      </p>
+    </div>
+
+    <div class="about-scroll-wrapper">
+      <div class="about-scroll-track">
+        <div class="about-feature-card">
+          <div class="feature-icon">🎮</div>
+          <h3>Живой юмор</h3>
+          <p>Ты не один блербзданутый, тут все такие. Каждый найдет что то себе по вкусу</p>
+        </div>
+        <div class="about-feature-card">
+          <div class="feature-icon">💬</div>
+          <h3>Живое общение</h3>
+          <p>Душевные разговоры под утро, нелепые ситуации и анекдоты, которые сами себя называют «тупыми»</p>
+        </div>
+        <div class="about-feature-card">
+          <div class="feature-icon">✈️</div>
+          <h3>Реальные истории</h3>
+          <p>Погони за барракудой, отравления фугу и попытки обнять мурену — это реально случалось</p>
+        </div>
+        <div class="about-feature-card">
+          <div class="feature-icon">🎬</div>
+          <h3>ИРЛ истории</h3>
+          <p>Неожиданный обмен жизненным опытом, истории на поржать и на задуматься</p>
+        </div>
+        <div class="about-feature-card">
+          <div class="feature-icon">🕹️</div>
+          <h3>Реакты на "Беременна в 16"</h3>
+          <p>Полное осуждение всего происходящего на экране, просмотр 2х минут серии за час, нескончаемые шутки и разгоны. Выживут не многие</p>
+        </div>
+        <div class="about-feature-card">
+          <div class="feature-icon">🌙</div>
+          <h3>Ночные разговоры</h3>
+          <p>Душевные беседы под утро, когда слова текут сами собой</p>
+        </div>
+        <div class="about-feature-card">
+          <div class="feature-icon">😂</div>
+          <h3>Интернет помнит всё</h3>
+          <p>Разбор каждого стрима на шортсы, ни один разгон не будет забыт, наш кринж - общий кринж</p>
+        </div>
+        <div class="about-feature-card">
+          <div class="feature-icon">✂️</div>
+          <h3>Кооп игры и хорроры</h3>
+          <p>Совместный угар и прохождение того что не должно было пройдено</p>
+        </div>
+        <div class="about-feature-card">
+          <div class="feature-icon">🗺️</div>
+          <h3>Telegram контент</h3>
+          <p>Всё что не может быть показано на стриме показано в телеге... но только на одну минуту</p>
+        </div>
+        <div class="about-feature-card">
+          <div class="feature-icon">🎭</div>
+          <h3>Boosty контент</h3>
+          <p>... всё что было на бусти - остается на бусти. Даже межвидовые рецендентики</p>
+        </div>
+        <div class="about-feature-card">
+          <div class="feature-icon">🎮</div>
+          <h3>Живой юмор</h3>
+          <p>Ты не один блербзданутый, тут все такие. Каждый найдет что то себе по вкусу</p>
+        </div>
+        <div class="about-feature-card">
+          <div class="feature-icon">💬</div>
+          <h3>Живое общение</h3>
+          <p>Душевные разговоры под утро, нелепые ситуации и анекдоты, которые сами себя называют «тупыми»</p>
+        </div>
+        <div class="about-feature-card">
+          <div class="feature-icon">✈️</div>
+          <h3>Реальные истории</h3>
+          <p>Погони за барракудой, отравления фугу и попытки обнять мурену — это реально случалось</p>
+        </div>
+        <div class="about-feature-card">
+          <div class="feature-icon">🎬</div>
+          <h3>ИРЛ истории</h3>
+          <p>Неожиданный обмен жизненным опытом, истории на поржать и на задуматься</p>
+        </div>
+        <div class="about-feature-card">
+          <div class="feature-icon">🕹️</div>
+          <h3>Реакты на "Беременна в 16"</h3>
+          <p>Полное осуждение всего происходящего на экране, просмотр 2х минут серии за час, нескончаемые шутки и разгоны. Выживут не многие</p>
+        </div>
+        <div class="about-feature-card">
+          <div class="feature-icon">🌙</div>
+          <h3>Ночные разговоры</h3>
+          <p>Душевные беседы под утро, когда слова текут сами собой</p>
+        </div>
+        <div class="about-feature-card">
+          <div class="feature-icon">😂</div>
+          <h3>Интернет помнит всё</h3>
+          <p>Разбор каждого стрима на шортсы, ни один разгон не будет забыт, наш кринж - общий кринж</p>
+        </div>
+        <div class="about-feature-card">
+          <div class="feature-icon">✂️</div>
+          <h3>Кооп игры и хорроры</h3>
+          <p>Совместный угар и прохождение того что не должно было пройдено</p>
+        </div>
+        <div class="about-feature-card">
+          <div class="feature-icon">🗺️</div>
+          <h3>Telegram контент</h3>
+          <p>Всё что не может быть показано на стриме показано в телеге... но только на одну минуту</p>
+        </div>
+        <div class="about-feature-card">
+          <div class="feature-icon">🎭</div>
+          <h3>Boosty контент</h3>
+          <p>... всё что было на бусти - остается на бусти. Даже межвидовые рецендентики</p>
+        </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<div class="streamers-section" id="streamers">
+  <div class="streamers-header" style="text-align:center;">
+    <div class="section-label fade-up">Участники</div>
+    <h2 class="section-title fade-up">Выбери своего бойца:</h2>
+  </div>
+
+  <div class="streamers-scroll-wrapper">
+    <div class="carousel-arrows">
+      <button class="carousel-btn" id="prevBtn" aria-label="Previous">
+        <svg viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></svg>
+      </button>
+      <button class="carousel-btn" id="nextBtn" aria-label="Next">
+        <svg viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg>
+      </button>
+    </div>
+    <div class="streamers-scroll" id="streamersScroll">
+
+      <div class="streamer-card">
+        <div class="streamer-card-bg" style="background-image: url('photo_2026-04-29_00-56-47.jpg');"></div>
+        <div class="streamer-card-content">
+          <div class="streamer-name">Cледук</div>
+          <div class="streamer-tagline">Томатолий &bull; Бывший следователь &bull; Император Уродска</div>
+          <div class="streamer-links">
+            <a href="https://www.twitch.tv/sleduck" class="streamer-link" target="_blank">Twitch</a>
+            <a href="https://t.me/sledovatel_game" class="streamer-link" target="_blank">Telegram</a>
+            <a href="https://vk.com/sledovatelgameshow" class="streamer-link" target="_blank">VK</a>
+            <a href="https://discord.gg/sleduck" class="streamer-link" target="_blank">Discord</a>
+            <a href="https://boosty.to/slgs" class="streamer-link" target="_blank">Boosty</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="streamer-card">
+        <div class="streamer-card-bg" style="background-image: url('андрей картошка лилпуп.jpg');"></div>
+        <div class="streamer-card-content">
+          <span class="streamer-emoji">🥔</span>
+          <div class="streamer-name">Андрей</div>
+          <div class="streamer-tagline">Ни слова про хинкали &bull; Румынская картошка &bull; Живой пивотон</div>
+          <div class="streamer-links">
+            <a href="https://vk.com/lil_pup4" class="streamer-link" target="_blank">VK</a>
+            <a href="https://boosty.to/lil_pupa" class="streamer-link" target="_blank">Boosty</a>
+            <a href="https://t.me/lil_pupi4" class="streamer-link" target="_blank">Telegram</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="streamer-card">
+        <div class="streamer-card-bg" style="background-image: url('камыш.jpg');"></div>
+        <div class="streamer-card-content">
+          <span class="streamer-emoji">🌾</span>
+          <div class="streamer-name">xKamysh</div>
+          <div class="streamer-tagline">Фурри-кошка &bull; Никогда не ест на стримах &bull; (потенциальный) обладатель трешки в центре Москвы</div>
+          <div class="streamer-links">
+            <a href="https://www.twitch.tv/xkamysh" class="streamer-link" target="_blank">Twitch</a>
+            <a href="https://discord.gg/AqMbAzsxhe" class="streamer-link" target="_blank">Discord</a>
+            <a href="https://vk.com/kamyshovnik" class="streamer-link" target="_blank">VK</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="streamer-card">
+        <div class="streamer-card-bg" style="background-image: url('рера.jpg');"></div>
+        <div class="streamer-card-content">
+          <span class="streamer-emoji">🦭</span>
+          <div class="streamer-name">Рера</div>
+          <div class="streamer-tagline">Тюлень &bull; Батько &bull; Любитель Пива &bull; В душе дворф</div>
+          <div class="streamer-links">
+            <a href="https://www.twitch.tv/rera_seal" class="streamer-link" target="_blank">Twitch</a>
+            <a href="https://discord.com/invite/JVevksBGkr" class="streamer-link" target="_blank">Discord</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="streamer-card">
+        <div class="streamer-card-bg" style="background-image: url('эля2.jpg');"></div>
+        <div class="streamer-card-content">
+          <span class="streamer-emoji">💚</span>
+          <div class="streamer-name">Эля Штейн</div>
+          <div class="streamer-tagline">Ест землю</div>
+          <div class="streamer-links">
+            <a href="https://t.me/ellysteinychannel" class="streamer-link" target="_blank">Telegram</a>
+            <a href="https://www.twitch.tv/ellysteiny" class="streamer-link" target="_blank">Twitch</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="streamer-card">
+        <div class="streamer-card-bg" style="background-image: url('маруша.jpg');"></div>
+        <div class="streamer-card-content">
+          <span class="streamer-emoji">🐮</span>
+          <div class="streamer-name">Маруша</div>
+          <div class="streamer-tagline">Просто Маруша</div>
+          <div class="streamer-links">
+            <a href="https://t.me/okaymaroosha" class="streamer-link" target="_blank">Telegram</a>
+            <a href="https://www.twitch.tv/maroosha" class="streamer-link" target="_blank">Twitch</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="streamer-card">
+        <div class="streamer-card-bg" style="background-image: url('photo_2026-04-13_02-50-34.jpg');"></div>
+        <div class="streamer-card-content">
+          <span class="streamer-emoji">🐱</span>
+          <div class="streamer-name">Bansha</div>
+          <div class="streamer-tagline">Тигрожена</div>
+          <div class="streamer-links">
+            <a href="https://t.me/banshamw" class="streamer-link" target="_blank">Telegram</a>
+            <a href="https://discord.gg/NUbr6qA2Q2" class="streamer-link" target="_blank">Discord</a>
+            <a href="https://boosty.to/banshee_hime" class="streamer-link" target="_blank">Boosty</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="streamer-card">
+        <div class="streamer-card-bg" style="background-image: url('симфонира2.jpg');"></div>
+        <div class="streamer-card-content">
+          <span class="streamer-emoji">🎶</span>
+          <div class="streamer-name">Симфонира</div>
+          <div class="streamer-tagline">Просто няшка Симфа &bull; Ни слова про соки &bull; Трайхардер сосаликов</div>
+          <div class="streamer-links">
+            <a href="https://www.twitch.tv/simfonira" class="streamer-link" target="_blank">Twitch</a>
+            <a href="https://t.me/simfonira" class="streamer-link" target="_blank">Telegram</a>
+            <a href="https://boosty.to/simfonira" class="streamer-link" target="_blank">Boosty</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="streamer-card">
+        <div class="streamer-card-bg" style="background-image: url('юи слайм иконка.jpg');"></div>
+        <div class="streamer-card-content">
+          <span class="streamer-emoji">💙</span>
+          <div class="streamer-name">Юи Слайм</div>
+          <div class="streamer-tagline">Слизь &bull; Ни слова про пеленки &bull; Играет с авп &bull; Опаснее чем кажется</div>
+          <div class="streamer-links">
+            <a href="https://www.twitch.tv/yuislime" class="streamer-link" target="_blank">Twitch</a>
+            <a href="https://t.me/yuislime" class="streamer-link" target="_blank">Telegram</a>
+            <a href="https://boosty.to/yuislime" class="streamer-link" target="_blank">Boosty</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="streamer-card">
+        <div class="streamer-card-bg" style="background-image: url('хелка.jpg');"></div>
+        <div class="streamer-card-content">
+          <span class="streamer-emoji">🔥</span>
+          <div class="streamer-name">DearHellGirl</div>
+          <div class="streamer-tagline">Хелка &bull; Суккуб &bull; Донатный стример</div>
+          <div class="streamer-links">
+            <a href="https://www.twitch.tv/dear_hellgirl/" class="streamer-link" target="_blank">Twitch</a>
+            <a href="https://t.me/DearHellGirl" class="streamer-link" target="_blank">Telegram</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="streamer-card">
+        <div class="streamer-card-bg" style="background-image: url('miumiu.jpg');"></div>
+        <div class="streamer-card-content">
+          <span class="streamer-emoji">🐾</span>
+          <div class="streamer-name">MiuMiu</div>
+          <div class="streamer-tagline">Просто Мила</div>
+          <div class="streamer-links">
+            <a href="https://t.me/miuchia_tut" class="streamer-link" target="_blank">Telegram</a>
+            <a href="https://vk.com/miuchia_tut" class="streamer-link" target="_blank">VK</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="streamer-card">
+        <div class="streamer-card-bg" style="background-image: url('нямура2.jpg');"></div>
+        <div class="streamer-card-content">
+          <span class="streamer-emoji">📺</span>
+          <div class="streamer-name">Ниамура</div>
+          <div class="streamer-tagline">Просто Няма</div>
+          <div class="streamer-links">
+            <a href="https://www.twitch.tv/nyamuras" class="streamer-link" target="_blank">Twitch</a>
+            <a href="https://t.me/nyamuras" class="streamer-link" target="_blank">Telegram</a>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <p style="text-align:center;color:rgba(255,255,255,0.35);font-size:0.95rem;margin-top:16px;font-style:italic;">
+    Выбор витубера — ответственность на всю жизнь
+  </p>
+</div>
+
+</div>
+
+<div class="divider"></div>
+
+<div class="banner-strips">
+  <div class="banner-strip">
+    <div class="banner-strip-item">
+    <div class="banner-strip-item">
+      <span class="banner-strip-text">Спасите грибы</span>
+      <img class="banner-strip-icon" src="Безымянный.png" alt="">
+    </div>
+      <span class="banner-strip-text">ЗА УРОДСК</span>
+      <img class="banner-strip-icon" src="Безымянный.png" alt="">
+    </div>
+    <div class="banner-strip-item">
+      <span class="banner-strip-text">Тыгыдык Тыгыдык</span>
+      <img class="banner-strip-icon" src="Безымянный.png" alt="">
+    </div>
+    <div class="banner-strip-item">
+      <span class="banner-strip-text">АВЕ ИМПЕРАТОР</span>
+      <img class="banner-strip-icon" src="Безымянный.png" alt="">
+    </div>
+    <div class="banner-strip-item">
+      <span class="banner-strip-text">АВЕ РЕРА</span>
+      <img class="banner-strip-icon" src="Безымянный.png" alt="">
+    </div>
+    <div class="banner-strip-item">
+      <span class="banner-strip-text">ПЬЯНЫЙ ДЕБОШ В ТАВЕРНЕ ЛЕСНОЙ</span>
+      <img class="banner-strip-icon" src="Безымянный.png" alt="">
+    </div>
+    <div class="banner-strip-item">
+      <span class="banner-strip-text">ОН НАШ КАПИТАН</span>
+      <img class="banner-strip-icon" src="Безымянный.png" alt="">
+    </div>
+    <div class="banner-strip-item">
+      <span class="banner-strip-text">УРОДСК ЭТО БАЗА В УРОДСКЕ НАШ ДОМ</span>
+      <img class="banner-strip-icon" src="Безымянный.png" alt="">
+    </div>
+    <div class="banner-strip-item">
+      <span class="banner-strip-text">Андрей беги</span>
+      <img class="banner-strip-icon" src="Безымянный.png" alt="">
+    </div>
+    <div class="banner-strip-item">
+      <span class="banner-strip-text">ЗА УРОДСК</span>
+      <img class="banner-strip-icon" src="Безымянный.png" alt="">
+    </div>
+    <div class="banner-strip-item">
+      <span class="banner-strip-text">Тыгыдык Тыгыдык</span>
+      <img class="banner-strip-icon" src="Безымянный.png" alt="">
+    </div>
+    <div class="banner-strip-item">
+      <span class="banner-strip-text">ПЬЯНЫЙ ДЕБОШ В ТАВЕРНЕ ЛЕСНОЙ</span>
+      <img class="banner-strip-icon" src="Безымянный.png" alt="">
+    </div>
+    <div class="banner-strip-item">
+      <span class="banner-strip-text">ОН НАШ КАПИТАН</span>
+      <img class="banner-strip-icon" src="Безымянный.png" alt="">
+    </div>
+    <div class="banner-strip-item">
+      <span class="banner-strip-text">УРОДСК ЭТО БАЗА В УРОДСКЕ НАШ ДОМ</span>
+      <img class="banner-strip-icon" src="Безымянный.png" alt="">
+    </div>
+  </div>
+
+  <div class="banner-strip">
+    <div class="banner-strip-item">
+      <span class="banner-strip-text">УРОДСК ЭТО БАЗА В УРОДСКЕ НАШ ДОМ</span>
+      <img class="banner-strip-icon" src="Безымянный.png" alt="">
+    </div>
+    <div class="banner-strip-item">
+      <span class="banner-strip-text">ОН НАШ КАПИТАН</span>
+      <img class="banner-strip-icon" src="Безымянный.png" alt="">
+    </div>
+    <div class="banner-strip-item">
+      <span class="banner-strip-text">ПЬЯНЫЙ ДЕБОШ В ТАВЕРНЕ ЛЕСНОЙ</span>
+      <img class="banner-strip-icon" src="Безымянный.png" alt="">
+    </div>
+    <div class="banner-strip-item">
+      <span class="banner-strip-text">Тыгыдык Тыгыдык</span>
+      <img class="banner-strip-icon" src="Безымянный.png" alt="">
+    </div>
+    <div class="banner-strip-item">
+      <span class="banner-strip-text">ЗА УРОДСК</span>
+      <img class="banner-strip-icon" src="Безымянный.png" alt="">
+    </div>
+    <div class="banner-strip-item">
+      <span class="banner-strip-text">УРОДСК ЭТО БАЗА В УРОДСКЕ НАШ ДОМ</span>
+      <img class="banner-strip-icon" src="Безымянный.png" alt="">
+    </div>
+    <div class="banner-strip-item">
+      <span class="banner-strip-text">ОН НАШ КАПИТАН</span>
+      <img class="banner-strip-icon" src="Безымянный.png" alt="">
+    </div>
+    <div class="banner-strip-item">
+      <span class="banner-strip-text">ПЬЯНЫЙ ДЕБОШ В ТАВЕРНЕ ЛЕСНОЙ</span>
+      <img class="banner-strip-icon" src="Безымянный.png" alt="">
+    </div>
+    <div class="banner-strip-item">
+      <span class="banner-strip-text">Тыгыдык Тыгыдык</span>
+      <img class="banner-strip-icon" src="Безымянный.png" alt="">
+    </div>
+    <div class="banner-strip-item">
+      <span class="banner-strip-text">ЗА УРОДСК</span>
+      <img class="banner-strip-icon" src="Безымянный.png" alt="">
+    </div>
+  </div>
+
+  <div class="banner-strip">
+    <div class="banner-strip-item">
+      <span class="banner-strip-text">Тыгыдык Тыгыдык</span>
+      <img class="banner-strip-icon" src="Безымянный.png" alt="">
+    </div>
+    <div class="banner-strip-item">
+      <span class="banner-strip-text">ПЬЯНЫЙ ДЕБОШ В ТАВЕРНЕ ЛЕСНОЙ</span>
+      <img class="banner-strip-icon" src="Безымянный.png" alt="">
+    </div>
+    <div class="banner-strip-item">
+      <span class="banner-strip-text">УРОДСК ЭТО БАЗА В УРОДСКЕ НАШ ДОМ</span>
+      <img class="banner-strip-icon" src="Безымянный.png" alt="">
+    </div>
+    <div class="banner-strip-item">
+      <span class="banner-strip-text">ЗА УРОДСК</span>
+      <img class="banner-strip-icon" src="Безымянный.png" alt="">
+    </div>
+    <div class="banner-strip-item">
+      <span class="banner-strip-text">ОН НАШ КАПИТАН</span>
+      <img class="banner-strip-icon" src="Безымянный.png" alt="">
+    </div>
+    <div class="banner-strip-item">
+      <span class="banner-strip-text">Тыгыдык Тыгыдык</span>
+      <img class="banner-strip-icon" src="Безымянный.png" alt="">
+    </div>
+    <div class="banner-strip-item">
+      <span class="banner-strip-text">ПЬЯНЫЙ ДЕБОШ В ТАВЕРНЕ ЛЕСНОЙ</span>
+      <img class="banner-strip-icon" src="Безымянный.png" alt="">
+    </div>
+    <div class="banner-strip-item">
+      <span class="banner-strip-text">УРОДСК ЭТО БАЗА В УРОДСКЕ НАШ ДОМ</span>
+      <img class="banner-strip-icon" src="Безымянный.png" alt="">
+    </div>
+    <div class="banner-strip-item">
+      <span class="banner-strip-text">ЗА УРОДСК</span>
+      <img class="banner-strip-icon" src="Безымянный.png" alt="">
+    </div>
+    <div class="banner-strip-item">
+      <span class="banner-strip-text">ОН НАШ КАПИТАН</span>
+      <img class="banner-strip-icon" src="Безымянный.png" alt="">
+    </div>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<div class="section-bg-right-wrapper">
+
+<div class="camps-section fade-up" id="camps">
+  <div class="section-label">Выбор</div>
+  <h2 class="section-title">Выбор лагеря</h2>
+
+  <div class="camps-grid">
+      <div class="camp-card">
+        <div class="camp-card-bg" style="background-image: url('уродск.jpg');"></div>
+        <div class="camp-card-content">
+          <div class="camp-name">Уродск</div>
+          <div class="camp-desc">Свободная империя людей, которые выбрали быть собой. Без фильтров, без масок — только ты и твоя внутренняя картошка.</div>
+        </div>
+      </div>
+
+      <div class="camp-card">
+        <div class="camp-card-bg" style="background-image: url('красивск.jpg');"></div>
+        <div class="camp-card-content">
+          <div class="camp-name">Красивск</div>
+          <div class="camp-desc">Империя эльфов без пива. Идеальные лица, идеальные стримы, идеальный бардак. Но пива всё равно нет.</div>
+        </div>
+      </div>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<div class="videos-section" id="videos">
+  <div class="videos-header">
+    <div class="section-label fade-up">Видео</div>
+    <h2 class="section-title fade-up">Смотри и наслаждайся</h2>
+  </div>
+
+  <div class="videos-scroll-wrapper">
+    <div class="videos-scroll" id="videosScroll">
+
+      <div class="short-card">
+        <img class="short-card-thumb" src="https://img.youtube.com/vi/hOSLNP1BVaI/maxresdefault.jpg" alt="Short 4" loading="lazy" onerror="this.src='https://img.youtube.com/vi/hOSLNP1BVaI/hqdefault.jpg'">
+        <div class="short-card-overlay">
+          <div class="short-play-btn"><svg viewBox="0 0 24 24"><polygon points="5,3 19,12 5,21"/></svg></div>
+          <div class="short-card-label">Смотреть</div>
+        </div>
+        <a href="https://www.youtube.com/shorts/hOSLNP1BVaI" target="_blank" style="position:absolute;inset:0;z-index:5;"></a>
+      </div>
+
+      <div class="short-card">
+        <img class="short-card-thumb" src="https://img.youtube.com/vi/GGgpOj_Horw/maxresdefault.jpg" alt="Short 5" loading="lazy" onerror="this.src='https://img.youtube.com/vi/GGgpOj_Horw/hqdefault.jpg'">
+        <div class="short-card-overlay">
+          <div class="short-play-btn"><svg viewBox="0 0 24 24"><polygon points="5,3 19,12 5,21"/></svg></div>
+          <div class="short-card-label">Смотреть</div>
+        </div>
+        <a href="https://www.youtube.com/shorts/GGgpOj_Horw" target="_blank" style="position:absolute;inset:0;z-index:5;"></a>
+      </div>
+
+      <div class="video-grid-card">
+        <div class="video-grid">
+          <a href="https://www.youtube.com/watch?v=H0DUwgdAc_0" class="video-thumb" target="_blank">
+            <img src="https://img.youtube.com/vi/H0DUwgdAc_0/maxresdefault.jpg" alt="Video 1" loading="lazy" onerror="this.src='https://img.youtube.com/vi/H0DUwgdAc_0/hqdefault.jpg'">
+            <div class="video-thumb-overlay">
+              <div class="short-play-btn"><svg viewBox="0 0 24 24"><polygon points="5,3 19,12 5,21"/></svg></div>
+            </div>
+          </a>
+          <a href="https://www.youtube.com/watch?v=aUJXSw7O750" class="video-thumb" target="_blank">
+            <img src="https://img.youtube.com/vi/aUJXSw7O750/maxresdefault.jpg" alt="Video 2" loading="lazy" onerror="this.src='https://img.youtube.com/vi/aUJXSw7O750/hqdefault.jpg'">
+            <div class="video-thumb-overlay">
+              <div class="short-play-btn"><svg viewBox="0 0 24 24"><polygon points="5,3 19,12 5,21"/></svg></div>
+            </div>
+          </a>
+        </div>
+      </div>
+
+      <div class="video-grid-card">
+        <div class="video-grid">
+          <a href="https://www.youtube.com/watch?v=cDsJ3TPzPU0" class="video-thumb" target="_blank">
+            <img src="https://img.youtube.com/vi/cDsJ3TPzPU0/maxresdefault.jpg" alt="Video 3" loading="lazy" onerror="this.src='https://img.youtube.com/vi/cDsJ3TPzPU0/hqdefault.jpg'">
+            <div class="video-thumb-overlay">
+              <div class="short-play-btn"><svg viewBox="0 0 24 24"><polygon points="5,3 19,12 5,21"/></svg></div>
+            </div>
+          </a>
+          <a href="https://www.youtube.com/watch?v=p_9uvgHJMZc" class="video-thumb" target="_blank">
+            <img src="https://img.youtube.com/vi/p_9uvgHJMZc/maxresdefault.jpg" alt="Пивной исекай" loading="lazy" onerror="this.src='https://img.youtube.com/vi/p_9uvgHJMZc/hqdefault.jpg'">
+            <div class="video-thumb-overlay">
+              <div class="short-play-btn"><svg viewBox="0 0 24 24"><polygon points="5,3 19,12 5,21"/></svg></div>
+            </div>
+          </a>
+        </div>
+      </div>
+
+      <div class="short-card">
+        <img class="short-card-thumb" src="https://img.youtube.com/vi/z3Yydx_aMbM/maxresdefault.jpg" alt="Short 1" loading="lazy" onerror="this.src='https://img.youtube.com/vi/z3Yydx_aMbM/hqdefault.jpg'">
+        <div class="short-card-overlay">
+          <div class="short-play-btn"><svg viewBox="0 0 24 24"><polygon points="5,3 19,12 5,21"/></svg></div>
+          <div class="short-card-label">Смотреть</div>
+        </div>
+        <a href="https://www.youtube.com/shorts/z3Yydx_aMbM" target="_blank" style="position:absolute;inset:0;z-index:5;"></a>
+      </div>
+
+      <div class="short-card">
+        <img class="short-card-thumb" src="https://img.youtube.com/vi/CtWYAzy6oTE/maxresdefault.jpg" alt="Short 2" loading="lazy" onerror="this.src='https://img.youtube.com/vi/CtWYAzy6oTE/hqdefault.jpg'">
+        <div class="short-card-overlay">
+          <div class="short-play-btn"><svg viewBox="0 0 24 24"><polygon points="5,3 19,12 5,21"/></svg></div>
+          <div class="short-card-label">Смотреть</div>
+        </div>
+        <a href="https://www.youtube.com/shorts/CtWYAzy6oTE" target="_blank" style="position:absolute;inset:0;z-index:5;"></a>
+      </div>
+
+      <div class="short-card">
+        <img class="short-card-thumb" src="https://img.youtube.com/vi/kZuMMhmrUhE/maxresdefault.jpg" alt="Short 3" loading="lazy" onerror="this.src='https://img.youtube.com/vi/kZuMMhmrUhE/hqdefault.jpg'">
+        <div class="short-card-overlay">
+          <div class="short-play-btn"><svg viewBox="0 0 24 24"><polygon points="5,3 19,12 5,21"/></svg></div>
+          <div class="short-card-label">Смотреть</div>
+        </div>
+        <a href="https://www.youtube.com/shorts/kZuMMhmrUhE" target="_blank" style="position:absolute;inset:0;z-index:5;"></a>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+</div>
+
+<footer>
+  <p>Сделано с <span class="footer-heart">💜</span> мной</p>
+</footer>
+
+<script>
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+      }
+    });
+  }, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
+
+  document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+
+  document.addEventListener('DOMContentLoaded', () => {
+    document.querySelector('.hero-content').classList.add('visible');
+
+    // Streamers carousel
+    const scroll = document.getElementById('streamersScroll');
+    const cards = scroll.querySelectorAll('.streamer-card');
+    const prevBtn = document.getElementById('prevBtn');
+    const nextBtn = document.getElementById('nextBtn');
+
+    let currentIndex = 0;
+
+    function scrollToCard(index) {
+      if (index < 0 || index >= cards.length) return;
+      currentIndex = index;
+      const card = cards[index];
+      const scrollPos = card.offsetLeft - scroll.clientWidth / 2 + card.clientWidth / 2;
+      scroll.scrollTo({ left: scrollPos, behavior: 'smooth' });
+      updateActiveCard();
+    }
+
+    function updateActiveCard() {
+      cards.forEach((c, i) => c.classList.toggle('active', i === currentIndex));
+      prevBtn.disabled = currentIndex === 0;
+      nextBtn.disabled = currentIndex === cards.length - 1;
+    }
+
+    prevBtn.addEventListener('click', () => scrollToCard(currentIndex - 1));
+    nextBtn.addEventListener('click', () => scrollToCard(currentIndex + 1));
+    updateActiveCard();
+
+    // Videos infinite scroll - clone items before and after for seamless loop
+    const videosScroll = document.getElementById('videosScroll');
+    if (videosScroll) {
+      const originalItems = Array.from(videosScroll.children);
+      const fragmentBefore = document.createDocumentFragment();
+      originalItems.forEach(function(item) {
+        fragmentBefore.appendChild(item.cloneNode(true));
+      });
+      videosScroll.insertBefore(fragmentBefore, videosScroll.firstChild);
+      originalItems.forEach(function(item) {
+        videosScroll.appendChild(item.cloneNode(true));
+      });
+    }
+  });
+</script>
+
+</body>
+</html>
